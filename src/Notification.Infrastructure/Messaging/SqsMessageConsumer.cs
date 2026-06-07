@@ -35,7 +35,7 @@ public sealed class SqsMessageConsumer : IMessageConsumer
         {
             var response = await PollAsync(cancellationToken);
 
-            foreach (var message in response.Messages)
+            foreach (var message in response.Messages ?? [])
             {
                 await ProcessMessageAsync(message, handler, cancellationToken);
             }
