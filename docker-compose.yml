@@ -1,0 +1,43 @@
+services:
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs
+      - DEFAULT_REGION=us-east-1
+      - EAGER_SERVICE_LOADING=1
+    volumes:
+      - "./scripts/localstack-init.sh:/etc/localstack/init/ready.d/init.sh"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8025"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/Notification.Worker/Dockerfile
+    depends_on:
+      localstack:
+        condition: service_healthy
+      mailhog:
+        condition: service_healthy
+    environment:
+      - Aws__Sqs__QueueUrl=http://localstack:4566/000000000000/notifications
+      - Aws__Sqs__DeadLetterQueueUrl=http://localstack:4566/000000000000/notifications-dlq
+      - Aws__Sqs__ServiceUrl=http://localstack:4566
+      - Email__Host=mailhog
+      - Email__Port=1025
