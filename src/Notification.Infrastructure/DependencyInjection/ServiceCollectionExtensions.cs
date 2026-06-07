@@ -1,3 +1,4 @@
+using Amazon.Runtime;
 using Amazon.SQS;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -37,8 +38,15 @@ public static class ServiceCollectionExtensions
             var config = new AmazonSQSConfig();
 
             if (!string.IsNullOrEmpty(serviceUrl))
+            {
+                // LocalStack: override endpoint and use dummy credentials
                 config.ServiceURL = serviceUrl;
+                return new AmazonSQSClient(
+                    new BasicAWSCredentials("test", "test"),
+                    config);
+            }
 
+            // Real AWS: credentials resolved from environment/IAM role as normal
             return new AmazonSQSClient(config);
         });
 
