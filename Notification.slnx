@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Notification.Application/Notification.Application.csproj" />
+    <Project Path="src/Notification.Domain/Notification.Domain.csproj" />
+    <Project Path="src/Notification.Infrastructure/Notification.Infrastructure.csproj" />
+    <Project Path="src/Notification.Worker/Notification.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Notification.Tests.Integration/Notification.Tests.Integration.csproj" />
+    <Project Path="tests/Notification.Tests.Unit/Notification.Tests.Unit.csproj" />
+  </Folder>
+</Solution>
