@@ -14,7 +14,12 @@ public class NotificationRequest
     public DateTime CreatedAt { get; private set; }
     public DateTime? DeliveredAt { get; private set; }
 
-    private NotificationRequest() { }
+    private NotificationRequest()
+    {
+        Recipient = string.Empty;
+        Subject = string.Empty;
+        Body = string.Empty;
+    }
 
     public static NotificationRequest Create(
         string recipient,
